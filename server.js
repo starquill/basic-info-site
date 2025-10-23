@@ -6,26 +6,29 @@ const host='localhost'
 const port=8080
 
 const server=http.createServer((req,res)=>{
-    if(req.url==='/'){
-        const filePath=path.join(__dirname,'index.html')
+    const sendFile= (filePath,contentType)=>{
         fs.readFile(filePath,(err,data)=>{
             if(err){
                 res.writeHead(500,{'Content-Type':'text/plain'})
                 res.req('Server Error-Could not read HTML file')
             }
             else{
-                res.writeHead(200,{'Content-Type':'text/html'})
+                res.writeHead(200,{'Content-Type':contentType})
                 res.end(data)
             }
         })
     }
+    if(req.url==='/'){
+        const filePath=path.join(__dirname,'index.html')
+        sendFile(filePath,'text/html')
+    }
     else if(req.url==='/about'){
-        res.writeHead(200,{'Content-Type':'text/plain'})
-        res.end('This is About page')
+        const filePath=path.join(__dirname,'about.html')
+        sendFile(filePath,'text/html')
     }
     else if(req.url==='/contact-me'){
-        res.writeHead(200,{'Content-Type':'text/plain'})
-        res.end('This is Contact page')
+        const filePath=path.join(__dirname,'contact-me.html')
+        sendFile(filePath,'text/html')
     }
     else{
         res.writeHead(404,{'Content-Type':'text/plain'})
