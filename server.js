@@ -1,12 +1,23 @@
 const http = require('http')
+const fs=require('fs')
+const path=require('path')
 
 const host='localhost'
 const port=8080
 
 const server=http.createServer((req,res)=>{
     if(req.url==='/'){
-        res.writeHead(200,{'Content-Type':'text/plain'})
-        res.end('Welcome to Home page')
+        const filePath=path.join(__dirname,'index.html')
+        fs.readFile(filePath,(err,data)=>{
+            if(err){
+                res.writeHead(500,{'Content-Type':'text/plain'})
+                res.req('Server Error-Could not read HTML file')
+            }
+            else{
+                res.writeHead(200,{'Content-Type':'text/html'})
+                res.end(data)
+            }
+        })
     }
     else if(req.url==='/about'){
         res.writeHead(200,{'Content-Type':'text/plain'})
